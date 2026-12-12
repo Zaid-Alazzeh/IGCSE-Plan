@@ -1,0 +1,3323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studying Plan for May/June Exams</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & ATMOSPHERIC THEMES (LIGHT IVORY & DARK OBSIDIAN)
+       ========================================================================= */
+    :root {
+      --bg-page: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3efe8;
+      --bg-hover: #f7f4ee;
+      --text-main: #111827;
+      --text-muted: #57534e;
+      --border-soft: #e6dfd3;
+      --border-strong: #d6cbb9;
+      --shadow-card: 0 12px 30px -12px rgba(28, 25, 23, 0.10);
+      --shadow-hover: 0 18px 36px -12px rgba(37, 99, 235, 0.16);
+
+      /* Subject Vivid Accents */
+      --chem: #0d9488;
+      --chem-soft: rgba(13, 148, 136, 0.12);
+      --chem-border: rgba(13, 148, 136, 0.35);
+
+      --cs: #2563eb;
+      --cs-soft: rgba(37, 99, 235, 0.12);
+      --cs-border: rgba(37, 99, 235, 0.35);
+
+      --read: #d97706;
+      --read-soft: rgba(217, 119, 6, 0.12);
+      --read-border: rgba(217, 119, 6, 0.35);
+
+      --write: #7c3aed;
+      --write-soft: rgba(124, 58, 237, 0.12);
+      --write-border: rgba(124, 58, 237, 0.35);
+
+      --listen: #e11d48;
+      --listen-soft: rgba(225, 29, 72, 0.12);
+      --listen-border: rgba(225, 29, 72, 0.35);
+
+      --done-bg: rgba(16, 185, 129, 0.15);
+      --done-border: rgba(5, 150, 105, 0.42);
+      --done-text: #065f46;
+
+      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg-page: #0b0f17;
+      --bg-card: #131a26;
+      --bg-subtle: #1a2333;
+      --bg-hover: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: #243044;
+      --border-strong: #334155;
+      --shadow-card: 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+      --shadow-hover: 0 20px 42px -14px rgba(37, 99, 235, 0.28);
+
+      --chem-soft: rgba(20, 184, 166, 0.18);
+      --cs-soft: rgba(59, 130, 246, 0.18);
+      --read-soft: rgba(245, 158, 11, 0.18);
+      --write-soft: rgba(139, 92, 246, 0.18);
+      --listen-soft: rgba(244, 63, 94, 0.18);
+
+      --done-bg: rgba(16, 185, 129, 0.18);
+      --done-border: rgba(52, 211, 153, 0.42);
+      --done-text: #6ee7b7;
+    }
+
+    /* =========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(37, 99, 235, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.08), transparent 34%),
+        radial-gradient(circle at 50% 94%, rgba(124, 58, 237, 0.07), transparent 42%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.15), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(13, 148, 136, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 94%, rgba(124, 58, 237, 0.12), transparent 44%);
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================================================
+       3. STICKY HEADER & TABS
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    html.dark .topbar {
+      background: rgba(11, 15, 23, 0.90);
+    }
+
+    .topbar-inner {
+      padding-top: 14px;
+      padding-bottom: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #0d9488 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .brand-title strong {
+      color: var(--cs);
+    }
+
+    html.dark .brand-title strong {
+      color: #60a5fa;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sub-chem { color: var(--chem); font-weight: 700; }
+    .sub-cs { color: var(--cs); font-weight: 700; }
+    .sub-eng { color: var(--read); font-weight: 700; }
+    html.dark .sub-chem { color: #2dd4bf; }
+    html.dark .sub-cs { color: #60a5fa; }
+    html.dark .sub-eng { color: #fbbf24; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    html.dark .status-pill {
+      color: #6ee7b7;
+    }
+
+    .status-pill.error {
+      background: rgba(225, 29, 72, 0.14);
+      color: #be123c;
+      border-color: rgba(225, 29, 72, 0.4);
+    }
+
+    html.dark .status-pill.error {
+      color: #fda4af;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .status-pill.error .status-dot {
+      background: #e11d48;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+    }
+
+    .btn-focus {
+      background: var(--cs-soft);
+      border-color: var(--cs-border);
+      color: var(--cs);
+    }
+
+    html.dark .btn-focus {
+      color: #93c5fd;
+    }
+
+    .btn-focus.active {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .btn-emerald {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background: #047857;
+    }
+
+    .btn-amber {
+      background: var(--read-soft);
+      border-color: var(--read-border);
+      color: #92400e;
+    }
+
+    html.dark .btn-amber {
+      color: #fcd34d;
+    }
+
+    .btn-danger {
+      background: rgba(225, 29, 72, 0.1);
+      border-color: rgba(225, 29, 72, 0.35);
+      color: #be123c;
+    }
+
+    html.dark .btn-danger {
+      color: #fda4af;
+    }
+
+    .tabs-nav {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.4);
+    }
+
+    /* =========================================================================
+       4. BENTO CARDS, KPI GRIDS & INPUT CONTROLS
+       ========================================================================= */
+    .main-workspace {
+      padding-top: 22px;
+      padding-bottom: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--cs);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .score-input {
+      width: 66px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--cs);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--cs);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .custom-checkbox:checked {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #059669;
+    }
+
+    .custom-checkbox:checked::before {
+      content: "✓";
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       5. FILTER BAR & SCHEDULE GRID
+       ========================================================================= */
+    .filter-card {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .month-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .month-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .month-divider {
+      flex: 1;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(13, 148, 136, 0.2), transparent);
+    }
+
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .weeks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .week-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .week-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .week-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cs);
+    }
+
+    html.dark .week-title {
+      color: #60a5fa;
+    }
+
+    .week-month-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .task-item {
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-subtle);
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .task-item.done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      opacity: 0.88;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 220px;
+      cursor: pointer;
+    }
+
+    .subj-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .tag-chem { background: var(--chem-soft); color: var(--chem); }
+    .tag-cs { background: var(--cs-soft); color: var(--cs); }
+    .tag-read { background: var(--read-soft); color: var(--read); }
+    .tag-write { background: var(--write-soft); color: var(--write); }
+    .tag-listen { background: var(--listen-soft); color: var(--listen); }
+
+    html.dark .tag-chem { color: #2dd4bf; }
+    html.dark .tag-cs { color: #93c5fd; }
+    html.dark .tag-read { color: #fcd34d; }
+    html.dark .tag-write { color: #c4b5fd; }
+    html.dark .tag-listen { color: #fda4af; }
+
+    .context-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      font-size: 0.86rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .task-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .task-score-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       6. SCORE DASHBOARDS, TABLES & CURVED BEZIER CHARTS
+       ========================================================================= */
+    .score-toolbar {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-search-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 320px;
+    }
+
+    .dashboard-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .dashboard-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-header {
+      padding: 16px 18px;
+      border-bottom: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.data-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    table.data-table tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .text-center { text-align: center !important; }
+    .nowrap { white-space: nowrap; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .badge-completed {
+      background: rgba(16, 185, 129, 0.16);
+      color: #047857;
+    }
+    html.dark .badge-completed { color: #6ee7b7; }
+
+    .badge-done {
+      background: var(--cs-soft);
+      color: var(--cs);
+    }
+    html.dark .badge-done { color: #93c5fd; }
+
+    .badge-pending {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .chart-panel {
+      padding: 18px;
+    }
+
+    .chart-empty {
+      height: 260px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 270px;
+      display: block;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       7. WRITING ADD FORM & FOCUS MODE
+       ========================================================================= */
+    .writing-add-card {
+      padding: 18px 20px;
+      border-color: var(--write-border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .writing-form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 0.7fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .writing-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .focus-banner {
+      padding: 18px 20px;
+      border-color: var(--cs-border);
+      background: linear-gradient(135deg, var(--cs-soft), var(--write-soft));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 3.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .timer-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       8. TOOLTIP, TOAST & MODAL
+       ========================================================================= */
+    #chartTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      display: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1.5px solid #60a5fa;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      max-width: 270px;
+    }
+
+    .toast-bar {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--cs-soft);
+      border: 1.5px solid var(--cs-border);
+      color: var(--text-main);
+    }
+
+    .toast-bar.visible {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(11, 15, 23, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 670px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-block {
+      margin: 8px 0 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b0f17;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div id="chartTooltip"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-badge">IG</div>
+          <div>
+            <h1 class="brand-title">Studying Plan for <strong>May/June</strong> Exams</h1>
+            <p class="brand-sub">
+              <span class="sub-chem">Chemistry (0620)</span>
+              <span>•</span>
+              <span class="sub-cs">Computer Science (0478)</span>
+              <span>•</span>
+              <span class="sub-eng">English (0510)</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <span id="syncStatusPill" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="syncStatusText">Saved Locally</span>
+          </span>
+          <button type="button" id="focusToggleBtn" class="btn btn-focus" onclick="toggleFocusMode()">Focus Mode</button>
+          <button type="button" class="btn btn-emerald" onclick="exportJsonBackup()">Export Backup</button>
+          <button type="button" class="btn" onclick="document.getElementById('importFileInput').click()">Import Backup</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="importJsonBackup(event)" />
+          <button type="button" class="btn btn-primary" onclick="openSyncModal()">Google Sheets &amp; Device Sync</button>
+          <button type="button" id="themeBtn" class="btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Dark Mode</button>
+        </div>
+      </div>
+
+      <!-- All 6 Navigation Tabs -->
+      <nav id="tabsNav" class="tabs-nav" aria-label="Planner Sections">
+        <button type="button" class="tab-btn active" data-tab="schedule" onclick="setActiveTab('schedule')">Studying Plan</button>
+        <button type="button" class="tab-btn" data-tab="listening" onclick="setActiveTab('listening')">Listening Scores</button>
+        <button type="button" class="tab-btn" data-tab="chemistry" onclick="setActiveTab('chemistry')">Chemistry Scores</button>
+        <button type="button" class="tab-btn" data-tab="cs" onclick="setActiveTab('cs')">CS Scores</button>
+        <button type="button" class="tab-btn" data-tab="reading" onclick="setActiveTab('reading')">Reading Scores</button>
+        <button type="button" class="tab-btn" data-tab="writing" onclick="setActiveTab('writing')">Writing Scores</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="toastBar" class="toast-bar" role="status">
+      <span id="toastText"></span>
+      <button type="button" class="btn" style="padding:4px 9px;font-size:0.74rem;" onclick="hideToast()">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main id="workspace" class="container main-workspace"></main>
+
+  <!-- Google Sheets & Device Sync Modal -->
+  <div id="syncModal" class="modal-backdrop" onclick="if(event.target===this)closeSyncModal()">
+    <div class="bento-card modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--border-soft);padding-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-family:var(--font-serif);font-size:1.25rem;">Google Sheets &amp; Device Sync</h2>
+          <p style="margin:3px 0 0;font-size:0.8rem;color:var(--text-muted);">
+            Saves automatically in <strong>IndexedDB + localStorage</strong> (survives refreshes even on local <code>file://</code>). Connect your Apps Script Web App URL below to sync live with your Google Sheet.
+          </p>
+        </div>
+        <button type="button" class="btn" onclick="closeSyncModal()">✕</button>
+      </div>
+
+      <div>
+        <label class="field-label" for="syncUrlInput">Google Apps Script Web App URL (ends in /exec)</label>
+        <input id="syncUrlInput" class="input-control" type="url" placeholder="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec" />
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="saveSyncUrlAndPush()">Save URL &amp; Push Sync</button>
+        <button type="button" class="btn" onclick="pullFromGoogleSheet()">Pull Latest From Sheet</button>
+        <button type="button" class="btn btn-danger" onclick="resetToDefaultSeed()">Reset All Data to Defaults</button>
+      </div>
+
+      <details open style="border:1.5px solid var(--border-soft);border-radius:12px;padding:12px;background:var(--bg-subtle);">
+        <summary style="cursor:pointer;font-size:0.82rem;font-weight:800;color:var(--cs);">
+          Updated Google Apps Script Code (CORS-Proof GET Sync — Copy &amp; Paste into Extensions → Apps Script)
+        </summary>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-emerald" style="padding:5px 10px;font-size:0.74rem;" onclick="copyAppsScriptCode()">Copy Apps Script Code</button>
+        </div>
+        <pre id="appsScriptCodeBlock" class="code-block">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const planSheet = ss.getSheetByName('Studying Plan') || ss.getSheets()[0];
+  const writingSheet = ss.getSheetByName('Writing Scores');
+
+  // Auto-detect exact checkbox & score columns from header row 4
+  const headers = planSheet.getRange('A4:P4').getValues()[0].map(h => String(h || '').trim().toLowerCase());
+
+  if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.payload) {
+    const payload = JSON.parse(e.parameter.payload);
+    if (Array.isArray(payload.planUpdates)) {
+      payload.planUpdates.forEach(u =&gt; {
+        const col = resolvePlanCol(headers, u.subj, u.kind, u.col);
+        if (col &gt; 0) planSheet.getRange(u.row, col).setValue(u.val);
+      });
+    }
+    if (writingSheet &amp;&amp; Array.isArray(payload.writingUpdates)) {
+      payload.writingUpdates.forEach(u =&gt; {
+        writingSheet.getRange(u.row, u.col).setValue(u.val);
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({
+    planRows: planSheet.getRange('A5:P91').getValues(),
+    writingRows: writingSheet ? writingSheet.getRange('B11:E30').getValues() : []
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function resolvePlanCol(headers, subj, kind, fallbackCol) {
+  if (!subj) return fallbackCol;
+  const subjMap = {
+    chem: 'chemistry',
+    cs: 'computer',
+    reading: 'reading',
+    writing: 'writing',
+    listening: 'listening'
+  };
+  const needle = subjMap[subj] || subj;
+  for (let i = 0; i &lt; headers.length; i++) {
+    if (headers[i].includes(needle)) {
+      // Check column is usually the subject header column or immediately adjacent
+      if (kind === 'done') return i + 1;
+      if (kind === 'score') {
+        for (let j = i + 1; j &lt;= Math.min(headers.length - 1, i + 3); j++) {
+          if (headers[j].includes('score') || headers[j].includes('mark')) return j + 1;
+        }
+      }
+    }
+  }
+  return fallbackCol;
+}</pre>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STORAGE KEYS & CONSTANTS (INDEXEDDB + LOCALSTORAGE + WINDOW.NAME BACKUP)
+    // =========================================================================
+    const STORAGE_DATA_KEY = 'igcse_may_june_study_plan_v5_db';
+    const STORAGE_UI_KEY = 'igcse_may_june_study_ui_v5_db';
+    const STORAGE_SYNC_KEY = 'igcse_may_june_study_sync_v5_db';
+    const IDB_NAME = 'IGCSEStudyPlannerDB_v5';
+    const IDB_STORE = 'stateStore';
+    const MONTHS = ['December', 'January', 'February', 'March', 'April', 'May', 'June'];
+    const WRITING_TYPES = ['Email', 'Review', 'Report', 'Essay', 'Article'];
+
+    // =========================================================================
+    // 2. COMPLETE 87-ROW SCHEDULE & 20 WRITING TASKS SEED
+    // =========================================================================
+    function buildInitialData() {
+      const rows = [
+        { id: 'r5', sheetRow: 5, month: 'December', week: 'Week 1',
+          chem: { done: true, task: '11-Organic chemistry', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '1-Data representation', score: null, hasScore: false, paperType: null },
+          reading: { done: true, task: 'Ex.2 (0510/22/M/J/19)', score: 10, hasScore: true, readKind: 'ex2' },
+          writing: { done: true, task: 'First online session' },
+          listening: { done: true, task: 'Full past paper (0510/42/F/M/18)', score: 33, hasScore: true }
+        },
+        { id: 'r6', sheetRow: 6, month: 'December', week: 'Week 1', chem: null, cs: null, reading: null, writing: { done: true, task: 'Second online session' }, listening: null },
+        { id: 'r7', sheetRow: 7, month: 'December', week: 'Week 2',
+          chem: { done: false, task: '10-Chemistry of the environment', score: null, hasScore: false, paperType: null },
+          cs: null,
+          reading: { done: true, task: 'Ex.2 (0510/21/M/J/21)', score: 10, hasScore: true, readKind: 'ex2' },
+          writing: { done: true, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/41/M/J/18)', score: null, hasScore: true }
+        },
+        { id: 'r8', sheetRow: 8, month: 'December', week: 'Week 2', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r9', sheetRow: 9, month: 'December', week: 'Week 3',
+          chem: { done: false, task: '1-States of matter', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '2-Data transmission', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/22/M/J/21)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/42/M/J/18)', score: null, hasScore: true }
+        },
+        { id: 'r10', sheetRow: 10, month: 'December', week: 'Week 3', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r11', sheetRow: 11, month: 'December', week: 'Week 4',
+          chem: { done: false, task: '2-Atoms, elements and compounds', score: null, hasScore: false, paperType: null },
+          cs: null,
+          reading: { done: false, task: 'Ex.2 (0510/23/M/J/21)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/43/M/J/18)', score: null, hasScore: true }
+        },
+        { id: 'r12', sheetRow: 12, month: 'December', week: 'Week 4', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+
+        { id: 'r13', sheetRow: 13, month: 'January', week: 'Week 1',
+          chem: { done: false, task: '3-Stoichiometry', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '3-Hardware', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/21/O/N/21)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/41/O/N/18)', score: null, hasScore: true }
+        },
+        { id: 'r14', sheetRow: 14, month: 'January', week: 'Week 1', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r15', sheetRow: 15, month: 'January', week: 'Week 2',
+          chem: { done: false, task: '12-Experimental techniques and chemical analysis', score: null, hasScore: false, paperType: null },
+          cs: null,
+          reading: { done: false, task: 'Ex.2 (0510/22/O/N/21)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/42/O/N/18)', score: null, hasScore: true }
+        },
+        { id: 'r16', sheetRow: 16, month: 'January', week: 'Week 2', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r17', sheetRow: 17, month: 'January', week: 'Week 3',
+          chem: { done: false, task: '4-Electrochemistry', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '4-Software', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/23/O/N/21)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/43/O/N/18)', score: null, hasScore: true }
+        },
+        { id: 'r18', sheetRow: 18, month: 'January', week: 'Week 3', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r19', sheetRow: 19, month: 'January', week: 'Week 4',
+          chem: null, cs: null,
+          reading: { done: false, task: 'Ex.2 (0510/22/F/M/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/42/F/M/17)', score: null, hasScore: true }
+        },
+        { id: 'r20', sheetRow: 20, month: 'January', week: 'Week 4', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+
+        { id: 'r21', sheetRow: 21, month: 'February', week: 'Week 1',
+          chem: { done: false, task: '5-Chemical energetics', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '5-The internet and its uses', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/21/M/J/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/41/M/J/17)', score: null, hasScore: true }
+        },
+        { id: 'r22', sheetRow: 22, month: 'February', week: 'Week 1', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r23', sheetRow: 23, month: 'February', week: 'Week 2',
+          chem: { done: false, task: '6-Chemical reactions', score: null, hasScore: false, paperType: null },
+          cs: null,
+          reading: { done: false, task: 'Ex.2 (0510/22/M/J/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/42/M/J/17)', score: null, hasScore: true }
+        },
+        { id: 'r24', sheetRow: 24, month: 'February', week: 'Week 2', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r25', sheetRow: 25, month: 'February', week: 'Week 3',
+          chem: { done: false, task: '8-The Periodic Table', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '6-Automated and emerging technologies', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/23/M/J/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/43/M/J/17)', score: null, hasScore: true }
+        },
+        { id: 'r26', sheetRow: 26, month: 'February', week: 'Week 3', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r27', sheetRow: 27, month: 'February', week: 'Week 4',
+          chem: null, cs: null,
+          reading: { done: false, task: 'Ex.2 (0510/21/O/N/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/41/O/N/17)', score: null, hasScore: true }
+        },
+        { id: 'r28', sheetRow: 28, month: 'February', week: 'Week 4', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+
+        { id: 'r29', sheetRow: 29, month: 'March', week: 'Week 1',
+          chem: { done: false, task: '7-Acids, bases and salts', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '7-Algorithm design and problem-solving', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/22/O/N/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/42/O/N/17)', score: null, hasScore: true }
+        },
+        { id: 'r30', sheetRow: 30, month: 'March', week: 'Week 1', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r31', sheetRow: 31, month: 'March', week: 'Week 2',
+          chem: null,
+          cs: { done: false, task: '8-Programming', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Ex.2 (0510/23/O/N/22)', score: null, hasScore: true, readKind: 'ex2' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/43/O/N/17)', score: null, hasScore: true }
+        },
+        { id: 'r32', sheetRow: 32, month: 'March', week: 'Week 2', chem: null, cs: null, reading: null, writing: { done: false, task: 'Second online session' }, listening: null },
+        { id: 'r33', sheetRow: 33, month: 'March', week: 'Week 3',
+          chem: { done: false, task: '9-Metals', score: null, hasScore: false, paperType: null },
+          cs: { done: false, task: '9-Databases', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Full past paper (0510/12/F/M/24)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/22/F/M/24)', score: null, hasScore: true }
+        },
+        { id: 'r34', sheetRow: 34, month: 'March', week: 'Week 3',
+          chem: null, cs: null,
+          reading: { done: false, task: 'Full past paper (0510/11/M/J/24)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'Second online session' },
+          listening: { done: false, task: 'Full past paper (0510/21/M/J/24)', score: null, hasScore: true }
+        },
+        { id: 'r35', sheetRow: 35, month: 'March', week: 'Week 3',
+          chem: null, cs: null,
+          reading: { done: false, task: 'Full past paper (0510/12/M/J/24)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null,
+          listening: { done: false, task: 'Full past paper (0510/22/M/J/24)', score: null, hasScore: true }
+        },
+        { id: 'r36', sheetRow: 36, month: 'March', week: 'Week 3', chem: null, cs: null, reading: null, writing: null, listening: { done: false, task: 'Full past paper (0510/23/M/J/24)', score: null, hasScore: true } },
+        { id: 'r37', sheetRow: 37, month: 'March', week: 'Week 4',
+          chem: null,
+          cs: { done: false, task: '10-Boolean logic', score: null, hasScore: false, paperType: null },
+          reading: { done: false, task: 'Full past paper (0510/13/M/J/24)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/21/O/N/24)', score: null, hasScore: true }
+        },
+        { id: 'r38', sheetRow: 38, month: 'March', week: 'Week 4',
+          chem: null, cs: null,
+          reading: { done: false, task: 'Full past paper (0510/11/O/N/24)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'Second online session' },
+          listening: { done: false, task: 'Full past paper (0510/22/O/N/24)', score: null, hasScore: true }
+        },
+        { id: 'r39', sheetRow: 39, month: 'March', week: 'Week 4',
+          chem: null, cs: null,
+          reading: { done: false, task: 'Full past paper (0510/12/O/N/24)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null,
+          listening: { done: false, task: 'Full past paper (0510/23/O/N/24)', score: null, hasScore: true }
+        },
+        { id: 'r40', sheetRow: 40, month: 'March', week: 'Week 4', chem: null, cs: null, reading: { done: false, task: 'Full past paper (0510/13/O/N/24)', score: null, hasScore: true, readKind: 'paper' }, writing: null, listening: null },
+
+        { id: 'r41', sheetRow: 41, month: 'April', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/42/F/M/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/11/M/J/22)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/12/F/M/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/22/F/M/25)', score: null, hasScore: true }
+        },
+        { id: 'r42', sheetRow: 42, month: 'April', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/41/M/J/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/12/M/J/22)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/11/M/J/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'Second online session' },
+          listening: { done: false, task: 'Full past paper (0510/21/M/J/25)', score: null, hasScore: true }
+        },
+        { id: 'r43', sheetRow: 43, month: 'April', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/42/M/J/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/13/M/J/22)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/12/M/J/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null, listening: null
+        },
+        { id: 'r44', sheetRow: 44, month: 'April', week: 'Week 1', chem: null, cs: { done: false, task: 'Full past paper (0478/22/F/M/25)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+        { id: 'r45', sheetRow: 45, month: 'April', week: 'Week 1', chem: null, cs: { done: false, task: 'Full past paper (0478/21/M/J/25)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+
+        { id: 'r46', sheetRow: 46, month: 'April', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/43/M/J/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/13/M/J/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/13/M/J/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/22/M/J/25)', score: null, hasScore: true }
+        },
+        { id: 'r47', sheetRow: 47, month: 'April', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/41/O/N/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/11/O/N/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/11/O/N/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'Second online session' },
+          listening: { done: false, task: 'Full past paper (0510/23/M/J/25)', score: null, hasScore: true }
+        },
+        { id: 'r48', sheetRow: 48, month: 'April', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/42/O/N/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/12/O/N/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/12/O/N/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null, listening: null
+        },
+        { id: 'r49', sheetRow: 49, month: 'April', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/43/O/N/25)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/13/O/N/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: null, writing: null, listening: null
+        },
+        { id: 'r50', sheetRow: 50, month: 'April', week: 'Week 2', chem: null, cs: { done: false, task: 'Full past paper (0478/22/M/J/25)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+        { id: 'r51', sheetRow: 51, month: 'April', week: 'Week 2', chem: null, cs: { done: false, task: 'Full past paper (0478/23/M/J/25)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+
+        { id: 'r52', sheetRow: 52, month: 'April', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/42/F/M/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/12/F/M/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/13/O/N/25)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/21/O/N/25)', score: null, hasScore: true }
+        },
+        { id: 'r53', sheetRow: 53, month: 'April', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/41/M/J/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/11/M/J/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/12/F/M/26)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'Second online session' },
+          listening: { done: false, task: 'Full past paper (0510/22/O/N/25)', score: null, hasScore: true }
+        },
+        { id: 'r54', sheetRow: 54, month: 'April', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/42/M/J/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/12/M/J/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/11/M/J/26)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null, listening: null
+        },
+        { id: 'r55', sheetRow: 55, month: 'April', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/43/M/J/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/13/M/J/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/12/M/J/26)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null, listening: null
+        },
+        { id: 'r56', sheetRow: 56, month: 'April', week: 'Week 3', chem: null, cs: { done: false, task: 'Full past paper (0478/21/O/N/25)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+        { id: 'r57', sheetRow: 57, month: 'April', week: 'Week 3', chem: null, cs: { done: false, task: 'Full past paper (0478/22/O/N/25)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+
+        { id: 'r58', sheetRow: 58, month: 'April', week: 'Week 4',
+          chem: { done: false, task: 'Full past paper (0620/41/O/N/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/11/O/N/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/13/M/J/26)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'First online session' },
+          listening: { done: false, task: 'Full past paper (0510/23/O/N/25)', score: null, hasScore: true }
+        },
+        { id: 'r59', sheetRow: 59, month: 'April', week: 'Week 4',
+          chem: { done: false, task: 'Full past paper (0620/42/O/N/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/12/O/N/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/11/O/N/26)', score: null, hasScore: true, readKind: 'paper' },
+          writing: { done: false, task: 'Second online session' },
+          listening: null
+        },
+        { id: 'r60', sheetRow: 60, month: 'April', week: 'Week 4',
+          chem: { done: false, task: 'Full past paper (0620/43/O/N/26)', score: null, hasScore: true, paperType: 'p4' },
+          cs: { done: false, task: 'Full past paper (0478/13/O/N/26)', score: null, hasScore: true, paperType: 'p1' },
+          reading: { done: false, task: 'Full past paper (0510/12/O/N/26)', score: null, hasScore: true, readKind: 'paper' },
+          writing: null, listening: null
+        },
+        { id: 'r61', sheetRow: 61, month: 'April', week: 'Week 4', chem: null, cs: { done: false, task: 'Full past paper (0478/23/O/N/25)', score: null, hasScore: true, paperType: 'p2' }, reading: { done: false, task: 'Full past paper (0510/13/O/N/26)', score: null, hasScore: true, readKind: 'paper' }, writing: null, listening: null },
+        { id: 'r62', sheetRow: 62, month: 'April', week: 'Week 4', chem: null, cs: { done: false, task: 'Full past paper (0478/22/F/M/26)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+
+        { id: 'r63', sheetRow: 63, month: 'May', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/62/F/M/25)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/12/F/M/27)', score: null, hasScore: true, paperType: 'p1' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/42/F/M/16)', score: null, hasScore: true }
+        },
+        { id: 'r64', sheetRow: 64, month: 'May', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/61/M/J/25)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/12/F/M/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/41/M/J/16)', score: null, hasScore: true }
+        },
+        { id: 'r65', sheetRow: 65, month: 'May', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/62/M/J/25)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/11/M/J/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/42/M/J/16)', score: null, hasScore: true }
+        },
+        { id: 'r66', sheetRow: 66, month: 'May', week: 'Week 1',
+          chem: { done: false, task: 'Full past paper (0620/63/M/J/25)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/12/M/J/25)', score: null, hasScore: true, paperType: 'p1' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/43/M/J/16)', score: null, hasScore: true }
+        },
+        { id: 'r67', sheetRow: 67, month: 'May', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/61/O/N/25)', score: null, hasScore: true, paperType: 'p6' }, cs: { done: false, task: 'Full past paper (0478/21/M/J/26)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+        { id: 'r68', sheetRow: 68, month: 'May', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/62/O/N/25)', score: null, hasScore: true, paperType: 'p6' }, cs: { done: false, task: 'Full past paper (0478/22/M/J/26)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+        { id: 'r69', sheetRow: 69, month: 'May', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/63/O/N/25)', score: null, hasScore: true, paperType: 'p6' }, cs: null, reading: null, writing: null, listening: null },
+
+        { id: 'r70', sheetRow: 70, month: 'May', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/62/F/M/26)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/23/M/J/26)', score: null, hasScore: true, paperType: 'p2' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/41/O/N/16)', score: null, hasScore: true }
+        },
+        { id: 'r71', sheetRow: 71, month: 'May', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/61/M/J/26)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/21/O/N/26)', score: null, hasScore: true, paperType: 'p2' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/22/F/M/26)', score: null, hasScore: true }
+        },
+        { id: 'r72', sheetRow: 72, month: 'May', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/62/M/J/26)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/22/O/N/26)', score: null, hasScore: true, paperType: 'p2' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/21/M/J/26)', score: null, hasScore: true }
+        },
+        { id: 'r73', sheetRow: 73, month: 'May', week: 'Week 2',
+          chem: { done: false, task: 'Full past paper (0620/63/M/J/26)', score: null, hasScore: true, paperType: 'p6' },
+          cs: { done: false, task: 'Full past paper (0478/23/O/N/26)', score: null, hasScore: true, paperType: 'p2' },
+          reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/22/M/J/26)', score: null, hasScore: true }
+        },
+        { id: 'r74', sheetRow: 74, month: 'May', week: 'Week 2', chem: { done: false, task: 'Full past paper (0620/61/O/N/26)', score: null, hasScore: true, paperType: 'p6' }, cs: { done: false, task: 'Full past paper (0478/22/F/M/27)', score: null, hasScore: true, paperType: 'p2' }, reading: null, writing: null, listening: null },
+        { id: 'r75', sheetRow: 75, month: 'May', week: 'Week 2', chem: { done: false, task: 'Full past paper (0620/62/O/N/26)', score: null, hasScore: true, paperType: 'p6' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r76', sheetRow: 76, month: 'May', week: 'Week 2', chem: { done: false, task: 'Full past paper (0620/63/O/N/26)', score: null, hasScore: true, paperType: 'p6' }, cs: null, reading: null, writing: null, listening: null },
+
+        { id: 'r77', sheetRow: 77, month: 'May', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/22/F/M/25)', score: null, hasScore: true, paperType: 'p2' },
+          cs: null, reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/23/M/J/26)', score: null, hasScore: true }
+        },
+        { id: 'r78', sheetRow: 78, month: 'May', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/21/M/J/25)', score: null, hasScore: true, paperType: 'p2' },
+          cs: null, reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/21/O/N/26)', score: null, hasScore: true }
+        },
+        { id: 'r79', sheetRow: 79, month: 'May', week: 'Week 3',
+          chem: { done: false, task: 'Full past paper (0620/22/M/J/25)', score: null, hasScore: true, paperType: 'p2' },
+          cs: null, reading: null, writing: null,
+          listening: { done: false, task: 'Full past paper (0510/22/O/N/26)', score: null, hasScore: true }
+        },
+        { id: 'r80', sheetRow: 80, month: 'May', week: 'Week 3', chem: null, cs: null, reading: null, writing: null, listening: { done: false, task: 'Full past paper (0510/23/O/N/26)', score: null, hasScore: true } },
+
+        { id: 'r81', sheetRow: 81, month: 'May', week: 'Week 4', chem: { done: false, task: 'Full past paper (0620/23/M/J/25)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r82', sheetRow: 82, month: 'May', week: 'Week 4', chem: { done: false, task: 'Full past paper (0620/21/O/N/25)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r83', sheetRow: 83, month: 'May', week: 'Week 4', chem: { done: false, task: 'Full past paper (0620/22/O/N/25)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r84', sheetRow: 84, month: 'May', week: 'Week 4', chem: { done: false, task: 'Full past paper (0620/23/O/N/25)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+
+        { id: 'r85', sheetRow: 85, month: 'June', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/22/F/M/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r86', sheetRow: 86, month: 'June', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/21/M/J/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r87', sheetRow: 87, month: 'June', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/22/M/J/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r88', sheetRow: 88, month: 'June', week: 'Week 1', chem: { done: false, task: 'Full past paper (0620/23/M/J/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+
+        { id: 'r89', sheetRow: 89, month: 'June', week: 'Week 2', chem: { done: false, task: 'Full past paper (0620/21/O/N/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r90', sheetRow: 90, month: 'June', week: 'Week 2', chem: { done: false, task: 'Full past paper (0620/22/O/N/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null },
+        { id: 'r91', sheetRow: 91, month: 'June', week: 'Week 2', chem: { done: false, task: 'Full past paper (0620/23/O/N/26)', score: null, hasScore: true, paperType: 'p2' }, cs: null, reading: null, writing: null, listening: null }
+      ];
+
+      const writingTasks = Array.from({ length: 20 }, (_, i) => {
+        const num = i + 1;
+        return {
+          id: `wt_${num}`,
+          taskNum: num,
+          topic: `Writing Task #${num}`,
+          writingType: '',
+          score: num === 1 ? 15 : (num === 2 || num === 3 ? 13 : null),
+          isCustom: false
+        };
+      });
+
+      return { rows, writingTasks };
+    }
+
+    // =========================================================================
+    // 3. TRIPLE-LAYER PERSISTENCE (INDEXEDDB + LOCALSTORAGE + WINDOW.NAME)
+    //    Ensures checkboxes & scores NEVER reset on refresh even on file://
+    // =========================================================================
+    let dbPromise = null;
+    function openPlannerDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise(resolve => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = e => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+      return dbPromise;
+    }
+
+    async function idbGet(key) {
+      const db = await openPlannerDB();
+      if (!db) return null;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function idbSet(key, val) {
+      const db = await openPlannerDB();
+      if (!db) return false;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    function readWindowNameBackup() {
+      try {
+        if (window.name && window.name.startsWith('IGCSE_PLANNER_V5:')) {
+          return JSON.parse(window.name.slice('IGCSE_PLANNER_V5:'.length));
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function writeWindowNameBackup(dataObj, syncUrl) {
+      try {
+        window.name = 'IGCSE_PLANNER_V5:' + JSON.stringify({
+          data: dataObj,
+          syncUrl: syncUrl || ''
+        });
+      } catch (_) {}
+    }
+
+    function sanitizeDataShape(candidate) {
+      if (!candidate || !Array.isArray(candidate.rows) || !Array.isArray(candidate.writingTasks)) return null;
+      candidate.writingTasks.forEach((w, idx) => {
+        if (!w.id) w.id = `wt_${idx + 1}`;
+        w.writingType = WRITING_TYPES.includes(w.writingType) ? w.writingType : '';
+      });
+      return candidate;
+    }
+
+    let appData = loadAppDataSync();
+    let uiState = loadUiState();
+
+    let focusTimer = {
+      studyMinutes: 25,
+      breakMinutes: 5,
+      mode: 'study',
+      remainingSeconds: 25 * 60,
+      running: false,
+      intervalId: null
+    };
+
+    function loadAppDataSync() {
+      // 1. Try localStorage first
+      try {
+        const raw = localStorage.getItem(STORAGE_DATA_KEY);
+        if (raw) {
+          const valid = sanitizeDataShape(JSON.parse(raw));
+          if (valid) return valid;
+        }
+      } catch (_) {}
+
+      // 2. Fallback to window.name (survives page refresh even when localStorage is blocked on file://)
+      const wn = readWindowNameBackup();
+      if (wn && wn.data) {
+        const valid = sanitizeDataShape(wn.data);
+        if (valid) return valid;
+      }
+
+      return buildInitialData();
+    }
+
+    async function hydrateFromIndexedDB() {
+      const savedData = await idbGet(STORAGE_DATA_KEY);
+      const valid = sanitizeDataShape(savedData);
+      if (valid) {
+        appData = valid;
+        try { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData)); } catch (_) {}
+      }
+      const savedSyncUrl = await idbGet(STORAGE_SYNC_KEY);
+      if (savedSyncUrl) {
+        try { localStorage.setItem(STORAGE_SYNC_KEY, savedSyncUrl); } catch (_) {}
+      }
+      const savedUi = await idbGet(STORAGE_UI_KEY);
+      if (savedUi && typeof savedUi === 'object') {
+        uiState = { ...uiState, ...savedUi };
+        applyTheme();
+        syncFocusBtn();
+        syncTabsUI();
+      }
+      if (getSyncUrl()) {
+        setSyncStatus('Sync Connected');
+      } else {
+        setSyncStatus('Saved Locally');
+      }
+      renderApp();
+    }
+
+    function getSyncUrl() {
+      try {
+        const ls = localStorage.getItem(STORAGE_SYNC_KEY);
+        if (ls) return ls;
+      } catch (_) {}
+      const wn = readWindowNameBackup();
+      return (wn && wn.syncUrl) ? wn.syncUrl : '';
+    }
+
+    function loadUiState() {
+      const defaults = {
+        tab: 'schedule',
+        monthFilter: 'ALL',
+        subjectFilter: 'ALL',
+        statusFilter: 'ALL',
+        searchQuery: '',
+        scoreSearchQuery: '',
+        focusMode: false,
+        focusSubject: 'chem',
+        focusTaskKey: '',
+        darkMode: false
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_UI_KEY);
+        if (raw) return { ...defaults, ...JSON.parse(raw) };
+      } catch (_) {}
+      return defaults;
+    }
+
+    function persistData(syncPayload = null) {
+      const syncUrl = getSyncUrl();
+      // Layer 1: window.name (instant, immune to file:// localStorage quirks across refresh)
+      writeWindowNameBackup(appData, syncUrl);
+
+      // Layer 2: localStorage
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+      } catch (_) {}
+
+      // Layer 3: IndexedDB (persistent across browser restarts & file:// reloads)
+      idbSet(STORAGE_DATA_KEY, appData).then(ok => {
+        if (!syncPayload || !syncUrl) {
+          setSyncStatus(ok ? 'Saved Locally' : 'Saved (Session)');
+        }
+      });
+
+      if (syncPayload && syncUrl) {
+        pushToGoogleSheet(syncPayload);
+      }
+    }
+
+    function persistUi() {
+      try {
+        localStorage.setItem(STORAGE_UI_KEY, JSON.stringify(uiState));
+      } catch (_) {}
+      idbSet(STORAGE_UI_KEY, uiState);
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[-_,/().:]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function matchesSearch(text, query) {
+      const qNorm = normalizeText(query);
+      if (!qNorm) return true;
+      const tNorm = normalizeText(text);
+      const tRaw = String(text || '').toLowerCase();
+      const qRaw = String(query || '').toLowerCase().trim();
+      if (tRaw.includes(qRaw) || tNorm.includes(qNorm)) return true;
+      return qNorm.split(' ').filter(Boolean).every(tok => tNorm.includes(tok) || tRaw.includes(tok));
+    }
+
+    function captureFocusSnapshot() {
+      const active = document.activeElement;
+      if (!active || !active.id) return null;
+      const isText = active.tagName === 'INPUT' && (active.type === 'text' || active.type === 'search' || active.type === 'number');
+      return {
+        id: active.id,
+        start: isText && typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: isText && typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+
+    function restoreFocusSnapshot(snap) {
+      if (!snap || !snap.id) return;
+      const el = document.getElementById(snap.id);
+      if (!el) return;
+      if (document.activeElement !== el) el.focus({ preventScroll: true });
+      if (snap.start !== null && snap.end !== null && typeof el.setSelectionRange === 'function') {
+        try {
+          const len = el.value ? el.value.length : 0;
+          el.setSelectionRange(Math.min(snap.start, len), Math.min(snap.end, len));
+        } catch (_) {}
+      }
+    }
+
+    function renderApp() {
+      const snap = captureFocusSnapshot();
+      const workspace = document.getElementById('workspace');
+      if (uiState.focusMode) {
+        workspace.innerHTML = renderFocusMode();
+      } else {
+        switch (uiState.tab) {
+          case 'listening':
+            workspace.innerHTML = renderListeningTab();
+            break;
+          case 'chemistry':
+            workspace.innerHTML = renderChemistryTab();
+            break;
+          case 'cs':
+            workspace.innerHTML = renderCsTab();
+            break;
+          case 'reading':
+            workspace.innerHTML = renderReadingTab();
+            break;
+          case 'writing':
+            workspace.innerHTML = renderWritingTab();
+            break;
+          default:
+            workspace.innerHTML = renderScheduleTab();
+            break;
+        }
+      }
+      restoreFocusSnapshot(snap);
+    }
+
+    // =========================================================================
+    // 4. THEME, TABS, TOAST & FOCUS TIMER CONTROLS
+    // =========================================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      if (uiState.darkMode) {
+        root.classList.add('dark');
+        if (btn) btn.textContent = 'Light Mode';
+      } else {
+        root.classList.remove('dark');
+        if (btn) btn.textContent = 'Dark Mode';
+      }
+    }
+
+    function toggleTheme() {
+      uiState.darkMode = !uiState.darkMode;
+      persistUi();
+      applyTheme();
+      renderApp();
+    }
+
+    function setActiveTab(tabName) {
+      uiState.tab = tabName;
+      if (uiState.focusMode) {
+        uiState.focusMode = false;
+        syncFocusBtn();
+      }
+      persistUi();
+      syncTabsUI();
+      renderApp();
+    }
+
+    function syncTabsUI() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', !uiState.focusMode && btn.dataset.tab === uiState.tab);
+      });
+    }
+
+    function toggleFocusMode(explicitState = null) {
+      uiState.focusMode = typeof explicitState === 'boolean' ? explicitState : !uiState.focusMode;
+      persistUi();
+      syncFocusBtn();
+      syncTabsUI();
+      renderApp();
+    }
+
+    function syncFocusBtn() {
+      const btn = document.getElementById('focusToggleBtn');
+      if (!btn) return;
+      if (uiState.focusMode) {
+        btn.textContent = 'Exit Focus Mode';
+        btn.classList.add('active');
+      } else {
+        btn.textContent = 'Focus Mode';
+        btn.classList.remove('active');
+      }
+    }
+
+    function showToast(htmlMsg) {
+      const bar = document.getElementById('toastBar');
+      const txt = document.getElementById('toastText');
+      if (!bar || !txt) return;
+      txt.innerHTML = htmlMsg;
+      bar.classList.add('visible');
+    }
+
+    function hideToast() {
+      const bar = document.getElementById('toastBar');
+      if (bar) bar.classList.remove('visible');
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (_) {}
+    }
+
+    function tickTimer() {
+      if (focusTimer.remainingSeconds > 0) {
+        focusTimer.remainingSeconds -= 1;
+        const clock = document.getElementById('focusTimerClock');
+        if (clock) clock.textContent = formatClock(focusTimer.remainingSeconds);
+      } else {
+        playChime();
+        if (focusTimer.mode === 'study') {
+          focusTimer.mode = 'break';
+          focusTimer.remainingSeconds = focusTimer.breakMinutes * 60;
+          showToast('Study session finished! Switched to a <strong>5-minute break</strong>.');
+        } else {
+          focusTimer.mode = 'study';
+          focusTimer.remainingSeconds = focusTimer.studyMinutes * 60;
+          showToast('Break complete! Ready for your next <strong>study session</strong>.');
+        }
+        renderApp();
+      }
+    }
+
+    function toggleTimer() {
+      if (focusTimer.running) {
+        clearInterval(focusTimer.intervalId);
+        focusTimer.intervalId = null;
+        focusTimer.running = false;
+      } else {
+        focusTimer.running = true;
+        focusTimer.intervalId = setInterval(tickTimer, 1000);
+      }
+      renderApp();
+    }
+
+    function setTimerPreset(mode, minutes) {
+      clearInterval(focusTimer.intervalId);
+      focusTimer.intervalId = null;
+      focusTimer.running = false;
+      focusTimer.mode = mode;
+      if (mode === 'study') focusTimer.studyMinutes = minutes;
+      else focusTimer.breakMinutes = minutes;
+      focusTimer.remainingSeconds = minutes * 60;
+      renderApp();
+    }
+
+    // =========================================================================
+    // 5. DATA MUTATORS
+    // =========================================================================
+    function toggleTaskCheck(rowId, subjKey, checked) {
+      const row = appData.rows.find(r => r.id === rowId);
+      if (!row || !row[subjKey]) return;
+      row[subjKey].done = Boolean(checked);
+      const colMap = { chem: 3, cs: 6, reading: 9, writing: 12, listening: 14 };
+      persistData({
+        planUpdates: [{ row: row.sheetRow, col: colMap[subjKey], subj: subjKey, kind: 'done', val: row[subjKey].done }]
+      });
+      renderApp();
+    }
+
+    function updateTaskScore(rowId, subjKey, rawVal) {
+      const row = appData.rows.find(r => r.id === rowId);
+      if (!row || !row[subjKey]) return;
+      const trimmed = String(rawVal).trim();
+      if (trimmed === '') {
+        row[subjKey].score = null;
+      } else {
+        const parsed = Number(trimmed);
+        if (Number.isNaN(parsed)) {
+          showToast('Please enter a valid number for the score.');
+          return;
+        }
+        row[subjKey].score = parsed;
+      }
+      const colMap = { chem: 5, cs: 8, reading: 11, listening: 16 };
+      persistData({
+        planUpdates: [{ row: row.sheetRow, col: colMap[subjKey], subj: subjKey, kind: 'score', val: row[subjKey].score ?? '' }]
+      });
+      renderApp();
+    }
+
+    function renumberWriting() {
+      appData.writingTasks.forEach((w, i) => {
+        w.taskNum = i + 1;
+      });
+    }
+
+    function addWritingTask(evt) {
+      if (evt) evt.preventDefault();
+      const titleEl = document.getElementById('newWritingTitle');
+      const typeEl = document.getElementById('newWritingType');
+      const scoreEl = document.getElementById('newWritingScore');
+      if (!titleEl) return;
+
+      const nextNum = appData.writingTasks.length + 1;
+      const topic = titleEl.value.trim() || `Writing Task #${nextNum}`;
+      const selectedType = typeEl && WRITING_TYPES.includes(typeEl.value) ? typeEl.value : '';
+
+      let score = null;
+      if (scoreEl && scoreEl.value.trim() !== '') {
+        const num = Number(scoreEl.value.trim());
+        if (Number.isNaN(num)) {
+          showToast('Please enter a valid numeric score.');
+          return;
+        }
+        score = num;
+      }
+
+      const newTask = {
+        id: `wt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        taskNum: nextNum,
+        topic,
+        writingType: selectedType,
+        score,
+        isCustom: true
+      };
+
+      appData.writingTasks.push(newTask);
+      renumberWriting();
+      persistData({
+        writingUpdates: [
+          { row: 10 + newTask.taskNum, col: 3, val: newTask.topic },
+          { row: 10 + newTask.taskNum, col: 4, val: newTask.score ?? '' }
+        ]
+      });
+
+      titleEl.value = '';
+      if (typeEl) typeEl.value = '';
+      if (scoreEl) scoreEl.value = '';
+      renderApp();
+      showToast(`Added <strong>${escapeHtml(topic)}</strong> as Task #${newTask.taskNum}.`);
+    }
+
+    function updateWritingField(taskId, field, rawVal) {
+      const item = appData.writingTasks.find(w => w.id === taskId);
+      if (!item) return;
+      if (field === 'topic') {
+        item.topic = String(rawVal);
+      } else if (field === 'writingType') {
+        item.writingType = WRITING_TYPES.includes(rawVal) ? rawVal : '';
+      } else if (field === 'score') {
+        const trimmed = String(rawVal).trim();
+        if (trimmed === '') {
+          item.score = null;
+        } else {
+          const num = Number(trimmed);
+          if (Number.isNaN(num)) {
+            showToast('Please enter a valid numeric score.');
+            return;
+          }
+          item.score = num;
+        }
+      }
+      persistData({
+        writingUpdates: [
+          { row: 10 + item.taskNum, col: 3, val: item.topic },
+          { row: 10 + item.taskNum, col: 4, val: item.score ?? '' }
+        ]
+      });
+      renderApp();
+    }
+
+    function deleteWritingTask(taskId) {
+      const idx = appData.writingTasks.findIndex(w => w.id === taskId);
+      if (idx === -1) return;
+      const removed = appData.writingTasks[idx];
+      appData.writingTasks.splice(idx, 1);
+      renumberWriting();
+      persistData();
+      renderApp();
+      showToast(`Deleted <strong>${escapeHtml(removed.topic)}</strong>.`);
+    }
+
+    function resetAllFilters() {
+      uiState.monthFilter = 'ALL';
+      uiState.subjectFilter = 'ALL';
+      uiState.statusFilter = 'ALL';
+      uiState.searchQuery = '';
+      persistUi();
+      renderApp();
+      const input = document.getElementById('scheduleSearchInput');
+      if (input) input.focus();
+      showToast('All schedule filters and search bars cleared.');
+    }
+
+    function clearScoreSearch() {
+      uiState.scoreSearchQuery = '';
+      persistUi();
+      renderApp();
+      const input = document.getElementById('scoreSearchInput');
+      if (input) input.focus();
+    }
+
+    // =========================================================================
+    // 6. ANALYTICS & CURVED CUBIC BEZIER GRAPH ENGINE (DYNAMICALLY FITTED)
+    // =========================================================================
+    function computeSubjectProgress() {
+      let chemDone = 0, chemTotal = 0;
+      let csDone = 0, csTotal = 0;
+      let engDone = 0, engTotal = 0;
+
+      appData.rows.forEach(r => {
+        if (r.chem) { chemTotal++; if (r.chem.done) chemDone++; }
+        if (r.cs) { csTotal++; if (r.cs.done) csDone++; }
+        ['reading', 'writing', 'listening'].forEach(k => {
+          if (r[k]) { engTotal++; if (r[k].done) engDone++; }
+        });
+      });
+
+      const allDone = chemDone + csDone + engDone;
+      const allTotal = chemTotal + csTotal + engTotal;
+      const pct = (d, t) => (t > 0 ? Math.round((d / t) * 1000) / 10 : 0);
+
+      return {
+        overall: { done: allDone, total: allTotal, pct: pct(allDone, allTotal) },
+        chem: { done: chemDone, total: chemTotal, pct: pct(chemDone, chemTotal) },
+        cs: { done: csDone, total: csTotal, pct: pct(csDone, csTotal) },
+        eng: { done: engDone, total: engTotal, pct: pct(engDone, engTotal) }
+      };
+    }
+
+    function getSeries(subjectKey, filterFn) {
+      const list = [];
+      appData.rows.forEach(r => {
+        const item = r[subjectKey];
+        if (item && filterFn(item)) {
+          list.push({
+            rowId: r.id,
+            month: r.month,
+            week: r.week,
+            windowLabel: `${r.month.slice(0, 3)} • ${r.week}`,
+            task: item.task,
+            score: item.score,
+            done: item.done
+          });
+        }
+      });
+      return list;
+    }
+
+    function summarizeSeries(items) {
+      const graded = items.filter(i => i.score !== null && i.score !== undefined && String(i.score).trim() !== '' && !Number.isNaN(Number(i.score)));
+      const doneCount = items.filter(i => i.done || (i.score !== null && i.score !== undefined)).length;
+      const avg = graded.length ? (graded.reduce((acc, x) => acc + Number(x.score), 0) / graded.length).toFixed(1) : '—';
+      const best = graded.length ? Math.max(...graded.map(x => Number(x.score))) : '—';
+      return {
+        total: items.length,
+        gradedCount: graded.length,
+        doneCount,
+        avg,
+        best,
+        pending: Math.max(0, items.length - graded.length)
+      };
+    }
+
+    function buildSmoothBezier(points) {
+      if (points.length === 0) return '';
+      if (points.length === 1) return `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+      let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+      const tension = 0.34;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i === 0 ? i : i - 1];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+
+        const cp1x = p1.x + (p2.x - p0.x) * tension;
+        const cp1y = Math.max(12, p1.y + (p2.y - p0.y) * tension);
+        const cp2x = p2.x - (p3.x - p1.x) * tension;
+        const cp2y = Math.max(12, p2.y - (p3.y - p1.y) * tension);
+        d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+      }
+      return d;
+    }
+
+    function renderCurvedChart(items, colorHex, title, gradId) {
+      const plotted = [];
+      items.forEach((it, idx) => {
+        if (it.score !== null && it.score !== undefined && String(it.score).trim() !== '' && !Number.isNaN(Number(it.score))) {
+          plotted.push({
+            indexNum: idx + 1,
+            score: Number(it.score),
+            task: it.task,
+            meta: it.writingType ? `${it.windowLabel} • ${it.writingType}` : it.windowLabel
+          });
+        }
+      });
+
+      if (plotted.length === 0) {
+        return `
+          <div class="chart-empty">
+            <strong style="color:var(--text-main);margin-bottom:4px;">No scores entered yet</strong>
+            <span>Enter a score in the table to render a smooth curved progression graph fitted dynamically to your data.</span>
+          </div>
+        `;
+      }
+
+      const W = 560, H = 270;
+      const padL = 46, padR = 24, padT = 22, padB = 36;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = plotted.map(p => p.score);
+      const minRaw = Math.min(...vals);
+      const maxRaw = Math.max(...vals);
+      const span = maxRaw - minRaw;
+      const margin = span === 0 ? Math.max(1, Math.abs(maxRaw) * 0.15) : span * 0.18;
+
+      let yMin = Math.floor(minRaw - margin);
+      let yMax = Math.ceil(maxRaw + margin);
+      if (yMin === yMax) { yMin -= 1; yMax += 1; }
+      if (minRaw >= 0 && yMin < 0) yMin = 0;
+
+      const yRange = Math.max(1, yMax - yMin);
+      let gridSvg = '';
+      for (let t = 0; t <= 4; t++) {
+        const val = yMin + (yRange / 4) * t;
+        const label = Number.isInteger(val) ? String(val) : val.toFixed(1);
+        const y = padT + plotH - ((val - yMin) / yRange) * plotH;
+        gridSvg += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4,4" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="currentColor" fill-opacity="0.65">${label}</text>
+        `;
+      }
+
+      const xDenom = Math.max(1, plotted.length - 1);
+      const coords = plotted.map((pt, i) => {
+        const x = plotted.length === 1 ? padL + plotW / 2 : padL + (i / xDenom) * plotW;
+        const y = padT + plotH - ((pt.score - yMin) / yRange) * plotH;
+        return { ...pt, x, y };
+      });
+
+      let xLabelsSvg = '';
+      coords.forEach((c, i) => {
+        if (coords.length <= 12 || i === 0 || i === coords.length - 1 || i % Math.ceil(coords.length / 8) === 0) {
+          xLabelsSvg += `
+            <text x="${c.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.72">#${c.indexNum}</text>
+          `;
+        }
+      });
+
+      const curveD = buildSmoothBezier(coords);
+      const baseLineY = padT + plotH;
+      const areaD = coords.length > 1
+        ? `${curveD} L ${coords[coords.length - 1].x.toFixed(2)} ${baseLineY.toFixed(2)} L ${coords[0].x.toFixed(2)} ${baseLineY.toFixed(2)} Z`
+        : '';
+
+      const pointsSvg = coords.map(c => {
+        const payload = encodeURIComponent(JSON.stringify({
+          title,
+          num: c.indexNum,
+          score: c.score,
+          task: c.task,
+          meta: c.meta
+        }));
+        return `
+          <g style="cursor:pointer" onmouseenter="showTooltip(event, '${payload}')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="9" fill="${colorHex}" fill-opacity="0.18" />
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="#ffffff" stroke="${colorHex}" stroke-width="2.8" />
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(title)} score progression graph">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${colorHex}" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="${colorHex}" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          ${xLabelsSvg}
+          ${areaD ? `<path d="${areaD}" fill="url(#${gradId})" />` : ''}
+          ${coords.length > 1 ? `<path d="${curveD}" fill="none" stroke="${colorHex}" stroke-width="3.2" stroke-linecap="round" />` : ''}
+          ${pointsSvg}
+        </svg>
+      `;
+    }
+
+    function showTooltip(evt, encoded) {
+      try {
+        const info = JSON.parse(decodeURIComponent(encoded));
+        const tip = document.getElementById('chartTooltip');
+        tip.innerHTML = `
+          <div style="font-weight:800;color:#93c5fd;">#${info.num} • Score: <strong>${info.score}</strong></div>
+          <div style="margin-top:2px;font-weight:700;">${escapeHtml(info.task)}</div>
+          <div style="margin-top:2px;font-size:0.72rem;color:#cbd5e1;">${escapeHtml(info.meta)}</div>
+        `;
+        tip.style.display = 'block';
+        moveTooltip(evt);
+      } catch (_) {}
+    }
+
+    function moveTooltip(evt) {
+      const tip = document.getElementById('chartTooltip');
+      if (!tip || tip.style.display !== 'block') return;
+      const x = Math.min(window.innerWidth - tip.offsetWidth - 12, evt.clientX + 14);
+      const y = Math.min(window.innerHeight - tip.offsetHeight - 12, evt.clientY + 14);
+      tip.style.left = `${Math.max(8, x)}px`;
+      tip.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function hideTooltip() {
+      const tip = document.getElementById('chartTooltip');
+      if (tip) tip.style.display = 'none';
+    }
+
+    // =========================================================================
+    // 7. TAB RENDERERS
+    // =========================================================================
+    function renderScheduleTab() {
+      const stats = computeSubjectProgress();
+      const kpiCards = `
+        <div class="kpi-grid">
+          <div class="bento-card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Overall Progress</span>
+              <span style="font-weight:800;font-size:0.82rem;color:var(--cs);">${stats.overall.pct}%</span>
+            </div>
+            <div class="kpi-value" style="color:var(--cs);">${stats.overall.done} <span style="font-size:0.95rem;color:var(--text-muted);font-weight:600;">/ ${stats.overall.total}</span></div>
+            <div class="kpi-sub">All subjects combined</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${stats.overall.pct}%;background:var(--cs);"></div></div>
+          </div>
+
+          <div class="bento-card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Chemistry (0620)</span>
+              <span style="font-weight:800;font-size:0.82rem;color:var(--chem);">${stats.chem.pct}%</span>
+            </div>
+            <div class="kpi-value" style="color:var(--chem);">${stats.chem.done} <span style="font-size:0.95rem;color:var(--text-muted);font-weight:600;">/ ${stats.chem.total}</span></div>
+            <div class="kpi-sub">Topics &amp; Papers 2, 4, 6</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${stats.chem.pct}%;background:var(--chem);"></div></div>
+          </div>
+
+          <div class="bento-card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Computer Science (0478)</span>
+              <span style="font-weight:800;font-size:0.82rem;color:var(--write);">${stats.cs.pct}%</span>
+            </div>
+            <div class="kpi-value" style="color:var(--write);">${stats.cs.done} <span style="font-size:0.95rem;color:var(--text-muted);font-weight:600;">/ ${stats.cs.total}</span></div>
+            <div class="kpi-sub">Topics &amp; Papers 1, 2</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${stats.cs.pct}%;background:var(--write);"></div></div>
+          </div>
+
+          <div class="bento-card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">English (0510)</span>
+              <span style="font-weight:800;font-size:0.82rem;color:var(--read);">${stats.eng.pct}%</span>
+            </div>
+            <div class="kpi-value" style="color:var(--read);">${stats.eng.done} <span style="font-size:0.95rem;color:var(--text-muted);font-weight:600;">/ ${stats.eng.total}</span></div>
+            <div class="kpi-sub">Reading, Writing &amp; Listening</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${stats.eng.pct}%;background:var(--read);"></div></div>
+          </div>
+        </div>
+      `;
+
+      const filterBar = `
+        <div class="bento-card filter-card">
+          <div>
+            <label class="field-label" for="monthSelect">Month</label>
+            <select id="monthSelect" class="select-control" onchange="uiState.monthFilter=this.value;persistUi();renderApp();">
+              <option value="ALL" ${uiState.monthFilter === 'ALL' ? 'selected' : ''}>All Months (Dec – Jun)</option>
+              ${MONTHS.map(m => `<option value="${m}" ${uiState.monthFilter === m ? 'selected' : ''}>${m}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="subjectSelect">Subject</label>
+            <select id="subjectSelect" class="select-control" onchange="uiState.subjectFilter=this.value;persistUi();renderApp();">
+              <option value="ALL" ${uiState.subjectFilter === 'ALL' ? 'selected' : ''}>All Subjects</option>
+              <option value="chem" ${uiState.subjectFilter === 'chem' ? 'selected' : ''}>Chemistry (0620)</option>
+              <option value="cs" ${uiState.subjectFilter === 'cs' ? 'selected' : ''}>Computer Science (0478)</option>
+              <option value="reading" ${uiState.subjectFilter === 'reading' ? 'selected' : ''}>English Reading</option>
+              <option value="writing" ${uiState.subjectFilter === 'writing' ? 'selected' : ''}>English Writing</option>
+              <option value="listening" ${uiState.subjectFilter === 'listening' ? 'selected' : ''}>English Listening</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="statusSelect">Status</label>
+            <select id="statusSelect" class="select-control" onchange="uiState.statusFilter=this.value;persistUi();renderApp();">
+              <option value="ALL" ${uiState.statusFilter === 'ALL' ? 'selected' : ''}>All Tasks</option>
+              <option value="COMPLETED" ${uiState.statusFilter === 'COMPLETED' ? 'selected' : ''}>Completed Only</option>
+              <option value="PENDING" ${uiState.statusFilter === 'PENDING' ? 'selected' : ''}>Pending Only</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="scheduleSearchInput">Search Topic / Code</label>
+            <input
+              id="scheduleSearchInput"
+              class="input-control"
+              type="text"
+              value="${escapeHtml(uiState.searchQuery)}"
+              oninput="uiState.searchQuery=this.value;persistUi();renderApp();"
+              placeholder="organic, stoichiometry, 0620/42..."
+            />
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-amber" style="width:100%;" onclick="resetAllFilters()">Reset Filters</button>
+          </div>
+        </div>
+      `;
+
+      const activeSubjects = uiState.subjectFilter === 'ALL'
+        ? ['chem', 'cs', 'reading', 'writing', 'listening']
+        : [uiState.subjectFilter];
+      const hasSearch = Boolean(uiState.searchQuery.trim());
+
+      const tagMeta = {
+        chem: { label: 'CHEM', cls: 'tag-chem' },
+        cs: { label: 'CS', cls: 'tag-cs' },
+        reading: { label: 'READ', cls: 'tag-read' },
+        writing: { label: 'WRITE', cls: 'tag-write' },
+        listening: { label: 'LISTEN', cls: 'tag-listen' }
+      };
+
+      const renderTaskRow = (row, subjKey, allowScore) => {
+        const entry = row[subjKey];
+        if (!entry) return '';
+        if (uiState.subjectFilter !== 'ALL' && uiState.subjectFilter !== subjKey) return '';
+        if (uiState.statusFilter === 'COMPLETED' && !entry.done) return '';
+        if (uiState.statusFilter === 'PENDING' && entry.done) return '';
+        if (hasSearch && !matchesSearch(entry.task, uiState.searchQuery)) return '';
+
+        const meta = tagMeta[subjKey];
+        const hasScore = entry.score !== null && entry.score !== undefined && String(entry.score).trim() !== '';
+        const contextBadge = (hasSearch || uiState.monthFilter !== 'ALL' || uiState.subjectFilter !== 'ALL')
+          ? `<span class="context-pill">${row.month.slice(0, 3)} • ${row.week}</span>`
+          : '';
+
+        const scoreHtml = allowScore && entry.hasScore
+          ? `
+            <div class="task-score-wrap">
+              <span class="task-score-label">Score</span>
+              <input
+                type="number"
+                step="any"
+                class="score-input"
+                aria-label="Score for ${escapeHtml(entry.task)}"
+                value="${hasScore ? entry.score : ''}"
+                onchange="updateTaskScore('${row.id}', '${subjKey}', this.value)"
+              />
+            </div>
+          `
+          : '';
+
+        return `
+          <div class="task-item ${entry.done ? 'done' : ''}">
+            <label class="task-left">
+              <input
+                type="checkbox"
+                class="custom-checkbox"
+                ${entry.done ? 'checked' : ''}
+                onchange="toggleTaskCheck('${row.id}', '${subjKey}', this.checked)"
+              />
+              <span class="subj-tag ${meta.cls}">${meta.label}</span>
+              ${contextBadge}
+              <span class="task-text">${escapeHtml(entry.task)}</span>
+            </label>
+            ${scoreHtml}
+          </div>
+        `;
+      };
+
+      const matchingRows = appData.rows.filter(r => {
+        if (uiState.monthFilter !== 'ALL' && r.month !== uiState.monthFilter) return false;
+        return activeSubjects.some(s => {
+          const item = r[s];
+          if (!item) return false;
+          if (uiState.statusFilter === 'COMPLETED' && !item.done) return false;
+          if (uiState.statusFilter === 'PENDING' && item.done) return false;
+          if (hasSearch && !matchesSearch(item.task, uiState.searchQuery)) return false;
+          return true;
+        });
+      });
+
+      const byMonth = new Map();
+      matchingRows.forEach(r => {
+        if (!byMonth.has(r.month)) byMonth.set(r.month, new Map());
+        const weekMap = byMonth.get(r.month);
+        if (!weekMap.has(r.week)) weekMap.set(r.week, []);
+        weekMap.get(r.week).push(r);
+      });
+
+      let scheduleHtml = '';
+      if (byMonth.size === 0) {
+        scheduleHtml = `
+          <div class="bento-card" style="padding:36px 20px;text-align:center;">
+            <strong style="font-size:1.05rem;">No matching tasks found</strong>
+            <p style="margin:6px 0 14px;color:var(--text-muted);font-size:0.86rem;">
+              Try clearing your search or resetting the filters to display the full December–June schedule.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset Filters</button>
+          </div>
+        `;
+      } else {
+        byMonth.forEach((weekMap, monthName) => {
+          let weeksHtml = '';
+          weekMap.forEach((weekRows, weekName) => {
+            const itemsHtml = weekRows.map(r => [
+              renderTaskRow(r, 'chem', true),
+              renderTaskRow(r, 'cs', true),
+              renderTaskRow(r, 'reading', true),
+              renderTaskRow(r, 'writing', false),
+              renderTaskRow(r, 'listening', true)
+            ].filter(Boolean).join('')).filter(Boolean).join('');
+
+            if (!itemsHtml) return;
+            weeksHtml += `
+              <div class="bento-card week-card">
+                <div class="week-card-head">
+                  <span class="week-title">${weekName}</span>
+                  <span class="week-month-tag">${monthName}</span>
+                </div>
+                ${itemsHtml}
+              </div>
+            `;
+          });
+
+          scheduleHtml += `
+            <section class="month-section">
+              <div class="month-header">
+                <h2 class="month-title">${monthName}</h2>
+                <div class="month-divider"></div>
+              </div>
+              <div class="weeks-grid">${weeksHtml}</div>
+            </section>
+          `;
+        });
+      }
+
+      return `${kpiCards}${filterBar}${scheduleHtml}`;
+    }
+
+    function renderScoreSearchBar() {
+      const hasQuery = Boolean(uiState.scoreSearchQuery.trim());
+      return `
+        <div class="bento-card score-toolbar">
+          <div class="score-search-group">
+            <label class="field-label" for="scoreSearchInput" style="margin:0;white-space:nowrap;">Search Papers / Tasks:</label>
+            <input
+              id="scoreSearchInput"
+              class="input-control"
+              type="text"
+              value="${escapeHtml(uiState.scoreSearchQuery)}"
+              oninput="uiState.scoreSearchQuery=this.value;persistUi();renderApp();"
+              placeholder="Filter by paper code (0620/42, 0510/22), month, or type..."
+            />
+          </div>
+          ${hasQuery ? `<button type="button" class="btn btn-amber" onclick="clearScoreSearch()">Clear Search</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderScoreDashboard(cfg) {
+      const summary = summarizeSeries(cfg.items);
+      const q = uiState.scoreSearchQuery.trim();
+      const filtered = cfg.items
+        .map((it, idx) => ({ it, num: idx + 1 }))
+        .filter(({ it }) => !q || matchesSearch(`${it.task} ${it.windowLabel}`, q));
+
+      const pct = summary.total > 0 ? Math.round((summary.doneCount / summary.total) * 1000) / 10 : 0;
+
+      const kpis = `
+        <div class="kpi-grid">
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">${cfg.unit} Completed</span>
+            <div class="kpi-value" style="color:${cfg.color};">${summary.doneCount} <span style="font-size:0.95rem;color:var(--text-muted);font-weight:600;">/ ${summary.total}</span></div>
+            <div class="kpi-sub">${pct}% completion rate</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${cfg.color};"></div></div>
+          </div>
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Average Score</span>
+            <div class="kpi-value">${summary.avg}</div>
+            <div class="kpi-sub">Across ${summary.gradedCount} graded ${cfg.unit.toLowerCase()}</div>
+          </div>
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Highest Score</span>
+            <div class="kpi-value">${summary.best}</div>
+            <div class="kpi-sub">Personal peak mark</div>
+          </div>
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Pending ${cfg.unit}</span>
+            <div class="kpi-value">${summary.pending}</div>
+            <div class="kpi-sub">Remaining to be scored</div>
+          </div>
+        </div>
+      `;
+
+      const rowsHtml = filtered.length > 0
+        ? filtered.map(({ it, num }) => {
+          const hasScore = it.score !== null && it.score !== undefined && String(it.score).trim() !== '';
+          const statusPill = hasScore
+            ? '<span class="badge badge-completed">Completed</span>'
+            : it.done
+              ? '<span class="badge badge-done">Done</span>'
+              : '<span class="badge badge-pending">Pending</span>';
+
+          return `
+            <tr>
+              <td class="text-center" style="font-weight:800;color:var(--text-muted);">${num}</td>
+              <td class="nowrap" style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">${escapeHtml(it.windowLabel)}</td>
+              <td style="font-weight:600;">${escapeHtml(it.task)}</td>
+              <td class="text-center">
+                <input
+                  type="number"
+                  step="any"
+                  class="score-input"
+                  aria-label="Score for ${escapeHtml(it.task)}"
+                  value="${hasScore ? it.score : ''}"
+                  onchange="updateTaskScore('${it.rowId}', '${cfg.subjectKey}', this.value)"
+                />
+              </td>
+              <td class="text-center">${statusPill}</td>
+            </tr>
+          `;
+        }).join('')
+        : `<tr><td colspan="5" class="text-center" style="padding:24px;color:var(--text-muted);">No items match "${escapeHtml(q)}".</td></tr>`;
+
+      return `
+        <section style="display:flex;flex-direction:column;gap:16px;">
+          ${kpis}
+          <div class="dashboard-split">
+            <div class="bento-card" style="overflow:hidden;">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" style="color:${cfg.color};">${cfg.title}</h2>
+                  <p class="panel-sub">${cfg.subtitle}</p>
+                </div>
+                <span class="badge" style="background:var(--bg-subtle);color:var(--text-main);">${cfg.items.length} ${cfg.unit}</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="text-center" style="width:48px;">#</th>
+                      <th>Window</th>
+                      <th>Past Paper / Exercise</th>
+                      <th class="text-center">Score</th>
+                      <th class="text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bento-card chart-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <h3 class="panel-title" style="color:${cfg.color};">Curved Progression (Fitted to Data)</h3>
+                <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${summary.gradedCount} plotted</span>
+              </div>
+              ${renderCurvedChart(cfg.items, cfg.color, cfg.title, cfg.gradId)}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderListeningTab() {
+      return `
+        ${renderScoreSearchBar()}
+        ${renderScoreDashboard({
+          title: 'English Listening (0510/4x & 0510/2x)',
+          subtitle: 'Synced directly with your Studying Plan listening past papers',
+          items: getSeries('listening', () => true),
+          subjectKey: 'listening',
+          color: '#e11d48',
+          unit: 'Papers',
+          gradId: 'gradListen'
+        })}
+      `;
+    }
+
+    function renderChemistryTab() {
+      return `
+        ${renderScoreSearchBar()}
+        ${renderScoreDashboard({
+          title: 'Chemistry Paper 2 (0620/2x) • Multiple Choice',
+          subtitle: 'Full past papers scheduled in May W3 – June W2',
+          items: getSeries('chem', i => i.paperType === 'p2'),
+          subjectKey: 'chem',
+          color: '#0d9488',
+          unit: 'Papers',
+          gradId: 'gradChem2'
+        })}
+        ${renderScoreDashboard({
+          title: 'Chemistry Paper 4 (0620/4x) • Extended Theory',
+          subtitle: 'Full past papers scheduled in April W1 – W4',
+          items: getSeries('chem', i => i.paperType === 'p4'),
+          subjectKey: 'chem',
+          color: '#059669',
+          unit: 'Papers',
+          gradId: 'gradChem4'
+        })}
+        ${renderScoreDashboard({
+          title: 'Chemistry Paper 6 (0620/6x) • Alternative to Practical',
+          subtitle: 'Full past papers scheduled in May W1 – W2',
+          items: getSeries('chem', i => i.paperType === 'p6'),
+          subjectKey: 'chem',
+          color: '#0284c7',
+          unit: 'Papers',
+          gradId: 'gradChem6'
+        })}
+      `;
+    }
+
+    function renderCsTab() {
+      return `
+        ${renderScoreSearchBar()}
+        ${renderScoreDashboard({
+          title: 'Computer Science Paper 1 (0478/1x) • Computer Systems',
+          subtitle: 'Full past papers scheduled in April W1 – May W1',
+          items: getSeries('cs', i => i.paperType === 'p1'),
+          subjectKey: 'cs',
+          color: '#2563eb',
+          unit: 'Papers',
+          gradId: 'gradCs1'
+        })}
+        ${renderScoreDashboard({
+          title: 'Computer Science Paper 2 (0478/2x) • Algorithms, Programming & Logic',
+          subtitle: 'Full past papers scheduled in April W1 – May W2',
+          items: getSeries('cs', i => i.paperType === 'p2'),
+          subjectKey: 'cs',
+          color: '#7c3aed',
+          unit: 'Papers',
+          gradId: 'gradCs2'
+        })}
+      `;
+    }
+
+    function renderReadingTab() {
+      return `
+        ${renderScoreSearchBar()}
+        ${renderScoreDashboard({
+          title: 'English Reading • Exercise 2 Drills (Ex.2)',
+          subtitle: 'Targeted Exercise 2 practice from December W1 – March W2',
+          items: getSeries('reading', i => i.readKind === 'ex2'),
+          subjectKey: 'reading',
+          color: '#d97706',
+          unit: 'Exercises',
+          gradId: 'gradReadEx2'
+        })}
+        ${renderScoreDashboard({
+          title: 'English Reading • Full Past Papers (0510/1x)',
+          subtitle: 'Full reading papers from March W3 – April W4',
+          items: getSeries('reading', i => i.readKind === 'paper'),
+          subjectKey: 'reading',
+          color: '#ea580c',
+          unit: 'Papers',
+          gradId: 'gradReadFull'
+        })}
+      `;
+    }
+
+    function renderWritingTab() {
+      const mapped = appData.writingTasks.map((w, idx) => ({
+        rowId: w.id,
+        windowLabel: `Task #${idx + 1}`,
+        task: w.topic,
+        writingType: w.writingType || '',
+        score: w.score,
+        done: w.score !== null && w.score !== undefined && String(w.score).trim() !== ''
+      }));
+
+      const summary = summarizeSeries(mapped);
+      const pct = summary.total > 0 ? Math.round((summary.doneCount / summary.total) * 1000) / 10 : 0;
+      const q = uiState.scoreSearchQuery.trim();
+
+      const visible = appData.writingTasks
+        .map((w, idx) => ({ w, num: idx + 1 }))
+        .filter(({ w, num }) => !q || matchesSearch(`task ${num} ${w.topic} ${w.writingType || ''}`, q));
+
+      const addCard = `
+        <div class="bento-card writing-add-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <h2 class="panel-title" style="color:var(--write);">Add New Writing Task</h2>
+              <p class="panel-sub">Starts with 20 tasks and empty Type fields — choose Email, Review, Report, Essay, or Article anytime.</p>
+            </div>
+            <span class="badge" style="background:var(--write-soft);color:var(--write);">Total Tasks: ${appData.writingTasks.length}</span>
+          </div>
+
+          <form class="writing-form-grid" onsubmit="addWritingTask(event)">
+            <div>
+              <label class="field-label" for="newWritingTitle">Writing Task Title</label>
+              <input id="newWritingTitle" class="input-control" type="text" placeholder="e.g. Writing Task #21 — School Eco Club" />
+            </div>
+            <div>
+              <label class="field-label" for="newWritingType">Type (Optional)</label>
+              <select id="newWritingType" class="select-control">
+                <option value="">— Empty —</option>
+                ${WRITING_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="newWritingScore">Score</label>
+              <input id="newWritingScore" class="input-control text-center" type="number" step="any" placeholder="16" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">+ Add Task</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      const kpis = `
+        <div class="kpi-grid">
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Tasks Completed</span>
+            <div class="kpi-value" style="color:var(--write);">${summary.doneCount} <span style="font-size:0.95rem;color:var(--text-muted);font-weight:600;">/ ${summary.total}</span></div>
+            <div class="kpi-sub">${pct}% completion rate</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--write);"></div></div>
+          </div>
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Average Score</span>
+            <div class="kpi-value">${summary.avg}</div>
+            <div class="kpi-sub">Across ${summary.gradedCount} graded tasks</div>
+          </div>
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Highest Score</span>
+            <div class="kpi-value">${summary.best}</div>
+            <div class="kpi-sub">Personal best writing mark</div>
+          </div>
+          <div class="bento-card kpi-card">
+            <span class="kpi-label">Pending Tasks</span>
+            <div class="kpi-value">${summary.pending}</div>
+            <div class="kpi-sub">Remaining to be scored</div>
+          </div>
+        </div>
+      `;
+
+      const rowsHtml = visible.length > 0
+        ? visible.map(({ w, num }) => {
+          const hasScore = w.score !== null && w.score !== undefined && String(w.score).trim() !== '';
+          const statusPill = hasScore
+            ? '<span class="badge badge-completed">Completed</span>'
+            : '<span class="badge badge-pending">Pending</span>';
+
+          return `
+            <tr>
+              <td class="text-center" style="font-weight:800;color:var(--write);">${num}</td>
+              <td>
+                <input
+                  type="text"
+                  class="input-control"
+                  style="padding:6px 10px;font-size:0.82rem;"
+                  aria-label="Writing task ${num} title"
+                  value="${escapeHtml(w.topic)}"
+                  onchange="updateWritingField('${w.id}', 'topic', this.value)"
+                />
+              </td>
+              <td>
+                <select
+                  class="select-control"
+                  style="padding:6px 10px;font-size:0.8rem;min-width:118px;"
+                  aria-label="Writing task ${num} type"
+                  onchange="updateWritingField('${w.id}', 'writingType', this.value)"
+                >
+                  <option value="" ${!w.writingType ? 'selected' : ''}></option>
+                  ${WRITING_TYPES.map(t => `<option value="${t}" ${w.writingType === t ? 'selected' : ''}>${t}</option>`).join('')}
+                </select>
+              </td>
+              <td class="text-center">
+                <input
+                  type="number"
+                  step="any"
+                  class="score-input"
+                  aria-label="Score for writing task ${num}"
+                  value="${hasScore ? w.score : ''}"
+                  onchange="updateWritingField('${w.id}', 'score', this.value)"
+                />
+              </td>
+              <td class="text-center">${statusPill}</td>
+              <td class="text-center">
+                <button type="button" class="btn btn-danger" style="padding:4px 8px;font-size:0.74rem;" onclick="deleteWritingTask('${w.id}')" aria-label="Delete task ${num}">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('')
+        : `<tr><td colspan="6" class="text-center" style="padding:24px;color:var(--text-muted);">No writing tasks match "${escapeHtml(q)}".</td></tr>`;
+
+      return `
+        ${renderScoreSearchBar()}
+        ${addCard}
+        ${kpis}
+        <div class="dashboard-split">
+          <div class="bento-card" style="overflow:hidden;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" style="color:var(--write);">English Writing • Practice Log</h2>
+                <p class="panel-sub">Select a Type (Email, Review, Report, Essay, Article) or enter your score anytime</p>
+              </div>
+              <span class="badge" style="background:var(--write-soft);color:var(--write);">${appData.writingTasks.length} Tasks</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="text-center" style="width:46px;">#</th>
+                    <th>Writing Task</th>
+                    <th>Type</th>
+                    <th class="text-center">Score</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center" style="width:46px;">Del</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bento-card chart-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h3 class="panel-title" style="color:var(--write);">Curved Writing Progression (Fitted to Data)</h3>
+              <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${summary.gradedCount} scored</span>
+            </div>
+            ${renderCurvedChart(mapped, '#7c3aed', 'Writing Task', 'gradWrite')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. FOCUS MODE WORKSPACE
+    // =========================================================================
+    function renderFocusMode() {
+      const subjKeys = uiState.focusSubject === 'ALL'
+        ? ['chem', 'cs', 'reading', 'writing', 'listening']
+        : [uiState.focusSubject];
+
+      const names = {
+        chem: 'Chemistry (0620)',
+        cs: 'Computer Science (0478)',
+        reading: 'English Reading',
+        writing: 'English Writing',
+        listening: 'English Listening'
+      };
+
+      const candidates = [];
+      appData.rows.forEach(r => {
+        subjKeys.forEach(k => {
+          if (r[k]) {
+            candidates.push({
+              key: `${r.id}__${k}`,
+              rowId: r.id,
+              subjKey: k,
+              subjName: names[k],
+              month: r.month,
+              week: r.week,
+              task: r[k].task,
+              done: r[k].done,
+              score: r[k].score,
+              hasScore: Boolean(r[k].hasScore)
+            });
+          }
+        });
+      });
+
+      const active = candidates.find(c => c.key === uiState.focusTaskKey)
+        || candidates.find(c => !c.done)
+        || candidates[0]
+        || null;
+
+      if (active && uiState.focusTaskKey !== active.key) {
+        uiState.focusTaskKey = active.key;
+        persistUi();
+      }
+
+      const taskOptions = candidates.map(c => `
+        <option value="${c.key}" ${active && active.key === c.key ? 'selected' : ''}>
+          [${c.month.slice(0, 3)} ${c.week}] ${c.done ? '✓ ' : ''}${escapeHtml(c.task)}
+        </option>
+      `).join('');
+
+      const activeCard = active
+        ? `
+          <div class="bento-card" style="padding:22px;display:flex;flex-direction:column;gap:16px;border-color:var(--cs-border);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span class="badge badge-done">${active.subjName}</span>
+              <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">${active.month} • ${active.week}</span>
+            </div>
+            <h2 style="margin:0;font-family:var(--font-serif);font-size:1.35rem;line-height:1.3;">${escapeHtml(active.task)}</h2>
+            <div style="padding-top:14px;border-top:1.5px solid var(--border-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:0.9rem;">
+                <input
+                  type="checkbox"
+                  class="custom-checkbox"
+                  ${active.done ? 'checked' : ''}
+                  onchange="toggleTaskCheck('${active.rowId}', '${active.subjKey}', this.checked)"
+                />
+                <span style="${active.done ? 'text-decoration:line-through;color:var(--done-text);' : ''}">
+                  ${active.done ? 'Completed' : 'Mark Task Completed'}
+                </span>
+              </label>
+
+              ${active.hasScore ? `
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="task-score-label">Log Score</span>
+                  <input
+                    type="number"
+                    step="any"
+                    class="score-input"
+                    value="${active.score !== null && active.score !== undefined ? active.score : ''}"
+                    onchange="updateTaskScore('${active.rowId}', '${active.subjKey}', this.value)"
+                  />
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `
+        : `<div class="bento-card" style="padding:24px;text-align:center;color:var(--text-muted);">No tasks available.</div>`;
+
+      return `
+        <div class="bento-card focus-banner">
+          <div>
+            <strong style="font-size:0.95rem;">Distraction-Free Focus Mode</strong>
+            <p style="margin:3px 0 0;font-size:0.82rem;color:var(--text-muted);">
+              Focus on one subject and one past paper or topic at a time with a built-in study/break timer. Press <strong>Esc</strong> anytime to return.
+            </p>
+          </div>
+          <button type="button" class="btn" onclick="toggleFocusMode(false)">Exit Focus Mode</button>
+        </div>
+
+        <div class="focus-grid">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="bento-card" style="padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+              <div>
+                <label class="field-label" for="focusSubjSelect">Subject</label>
+                <select id="focusSubjSelect" class="select-control" onchange="uiState.focusSubject=this.value;uiState.focusTaskKey='';persistUi();renderApp();">
+                  <option value="chem" ${uiState.focusSubject === 'chem' ? 'selected' : ''}>Chemistry (0620)</option>
+                  <option value="cs" ${uiState.focusSubject === 'cs' ? 'selected' : ''}>Computer Science (0478)</option>
+                  <option value="reading" ${uiState.focusSubject === 'reading' ? 'selected' : ''}>English Reading</option>
+                  <option value="writing" ${uiState.focusSubject === 'writing' ? 'selected' : ''}>English Writing</option>
+                  <option value="listening" ${uiState.focusSubject === 'listening' ? 'selected' : ''}>English Listening</option>
+                  <option value="ALL" ${uiState.focusSubject === 'ALL' ? 'selected' : ''}>All Subjects</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="focusTaskSelect">Active Task / Paper</label>
+                <select id="focusTaskSelect" class="select-control" onchange="uiState.focusTaskKey=this.value;persistUi();renderApp();">
+                  ${taskOptions}
+                </select>
+              </div>
+            </div>
+            ${activeCard}
+          </div>
+
+          <div class="bento-card" style="padding:22px;display:flex;flex-direction:column;gap:14px;align-items:center;">
+            <span class="badge ${focusTimer.mode === 'break' ? 'badge-completed' : 'badge-done'}">
+              ${focusTimer.mode === 'break' ? 'Break Timer' : 'Study Session Timer'}
+            </span>
+            <div id="focusTimerClock" class="timer-display">${formatClock(focusTimer.remainingSeconds)}</div>
+            <div class="timer-presets">
+              <button type="button" class="btn btn-primary" onclick="toggleTimer()">${focusTimer.running ? 'Pause' : 'Start'}</button>
+              <button type="button" class="btn" onclick="setTimerPreset('study', 25)">25m Study</button>
+              <button type="button" class="btn" onclick="setTimerPreset('study', 50)">50m Deep</button>
+              <button type="button" class="btn btn-emerald" onclick="setTimerPreset('break', 5)">5m Break</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. BACKUP, IMPORT & CORS-PROOF GOOGLE SHEETS SYNC
+    // =========================================================================
+    function setSyncStatus(text, isError = false) {
+      const el = document.getElementById('syncStatusText');
+      const pill = document.getElementById('syncStatusPill');
+      if (el) el.textContent = text;
+      if (pill) pill.classList.toggle('error', Boolean(isError));
+    }
+
+    function openSyncModal() {
+      const input = document.getElementById('syncUrlInput');
+      if (input) input.value = getSyncUrl();
+      document.getElementById('syncModal').classList.add('open');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.remove('open');
+    }
+
+    function copyAppsScriptCode() {
+      const pre = document.getElementById('appsScriptCodeBlock');
+      if (!pre) return;
+      const text = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Apps Script code copied! Paste it into <strong>Extensions → Apps Script</strong> and deploy as a Web App.');
+        }).catch(() => {});
+      }
+    }
+
+    function exportJsonBackup() {
+      try {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: appData }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `igcse-study-plan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exported successfully.');
+      } catch (_) {
+        showToast('Could not export JSON file.');
+      }
+    }
+
+    function importJsonBackup(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const candidate = parsed.data && Array.isArray(parsed.data.rows) ? parsed.data : parsed;
+          const valid = sanitizeDataShape(candidate);
+          if (!valid) {
+            showToast('Invalid backup file format.');
+            return;
+          }
+          appData = valid;
+          renumberWriting();
+          persistData();
+          renderApp();
+          showToast('Backup restored and saved locally.');
+        } catch (_) {
+          showToast('Could not parse backup JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      evt.target.value = '';
+    }
+
+    function resetToDefaultSeed() {
+      appData = buildInitialData();
+      persistData();
+      renderApp();
+      closeSyncModal();
+      showToast('Planner reset to initial December–June schedule and 20 empty-type writing tasks.');
+    }
+
+    function saveSyncUrlAndPush() {
+      const url = (document.getElementById('syncUrlInput').value || '').trim();
+      if (!url) {
+        try { localStorage.removeItem(STORAGE_SYNC_KEY); } catch (_) {}
+        idbSet(STORAGE_SYNC_KEY, '');
+        writeWindowNameBackup(appData, '');
+        setSyncStatus('Saved Locally');
+        closeSyncModal();
+        showToast('Sync URL cleared. Running in local save mode.');
+        return;
+      }
+
+      if (!url.includes('script.google.com') || !url.endsWith('/exec')) {
+        showToast('Please paste the full Google Apps Script Web App URL ending in <strong>/exec</strong>.');
+        return;
+      }
+
+      try { localStorage.setItem(STORAGE_SYNC_KEY, url); } catch (_) {}
+      idbSet(STORAGE_SYNC_KEY, url);
+      writeWindowNameBackup(appData, url);
+      setSyncStatus('Syncing...');
+
+      const planUpdates = [];
+      appData.rows.forEach(r => {
+        if (r.chem) {
+          planUpdates.push({ row: r.sheetRow, col: 3, subj: 'chem', kind: 'done', val: r.chem.done });
+          if (r.chem.hasScore) planUpdates.push({ row: r.sheetRow, col: 5, subj: 'chem', kind: 'score', val: r.chem.score ?? '' });
+        }
+        if (r.cs) {
+          planUpdates.push({ row: r.sheetRow, col: 6, subj: 'cs', kind: 'done', val: r.cs.done });
+          if (r.cs.hasScore) planUpdates.push({ row: r.sheetRow, col: 8, subj: 'cs', kind: 'score', val: r.cs.score ?? '' });
+        }
+        if (r.reading) {
+          planUpdates.push(
+            { row: r.sheetRow, col: 9, subj: 'reading', kind: 'done', val: r.reading.done },
+            { row: r.sheetRow, col: 11, subj: 'reading', kind: 'score', val: r.reading.score ?? '' }
+          );
+        }
+        if (r.writing) {
+          planUpdates.push({ row: r.sheetRow, col: 12, subj: 'writing', kind: 'done', val: r.writing.done });
+        }
+        if (r.listening) {
+          planUpdates.push(
+            { row: r.sheetRow, col: 14, subj: 'listening', kind: 'done', val: r.listening.done },
+            { row: r.sheetRow, col: 16, subj: 'listening', kind: 'score', val: r.listening.score ?? '' }
+          );
+        }
+      });
+
+      const writingUpdates = appData.writingTasks.flatMap((w, i) => [
+        { row: 11 + i, col: 3, val: w.topic },
+        { row: 11 + i, col: 4, val: w.score ?? '' }
+      ]);
+
+      pushToGoogleSheet({ planUpdates, writingUpdates }, true);
+      closeSyncModal();
+    }
+
+    async function pushToGoogleSheet(payload, showConfirmation = false) {
+      const url = getSyncUrl();
+      if (!url) return;
+      if (!navigator.onLine) {
+        setSyncStatus('Offline (Saved Locally)', true);
+        return;
+      }
+
+      try {
+        setSyncStatus('Syncing...');
+        const encoded = encodeURIComponent(JSON.stringify(payload));
+        const sep = url.includes('?') ? '&' : '?';
+
+        // If payload is small (single checkbox or score), send via GET query parameter (100% CORS-readable!)
+        if (encoded.length < 6500) {
+          const res = await fetch(`${url}${sep}payload=${encoded}`, { method: 'GET' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.ok) {
+            setSyncStatus('Synced to Sheet');
+            if (showConfirmation) showToast('Connected & synced directly to your Google Sheet!');
+          } else {
+            throw new Error('Unexpected response from Apps Script');
+          }
+        } else {
+          // Chunk large full-sync pushes into safe GET batches so every update is verified
+          const chunks = [];
+          const pList = payload.planUpdates || [];
+          const wList = payload.writingUpdates || [];
+          for (let i = 0; i < pList.length; i += 35) {
+            chunks.push({ planUpdates: pList.slice(i, i + 35) });
+          }
+          for (let i = 0; i < wList.length; i += 20) {
+            chunks.push({ writingUpdates: wList.slice(i, i + 20) });
+          }
+          for (const chunk of chunks) {
+            const cEnc = encodeURIComponent(JSON.stringify(chunk));
+            const res = await fetch(`${url}${sep}payload=${cEnc}`, { method: 'GET' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data || !data.ok) throw new Error('Apps Script did not confirm ok');
+          }
+          setSyncStatus('Synced to Sheet');
+          if (showConfirmation) showToast('All tasks & scores synced directly to your Google Sheet!');
+        }
+      } catch (err) {
+        setSyncStatus('Sync Error (Saved Locally)', true);
+        showToast('Google Sheet sync failed — verify you pasted the updated Apps Script code and deployed with access set to <strong>Anyone</strong>.');
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = (document.getElementById('syncUrlInput').value || getSyncUrl() || '').trim();
+      if (!url) {
+        showToast('Enter a Google Apps Script Web App URL first.');
+        return;
+      }
+      try {
+        setSyncStatus('Pulling...');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP error');
+        const remote = await res.json();
+
+        if (Array.isArray(remote.planRows)) {
+          remote.planRows.forEach((cells, idx) => {
+            const row = appData.rows[idx];
+            if (!row || !Array.isArray(cells)) return;
+            if (row.chem) {
+              row.chem.done = Boolean(cells[2]);
+              if (row.chem.hasScore) row.chem.score = (cells[4] === '' || cells[4] === null) ? null : Number(cells[4]);
+            }
+            if (row.cs) {
+              row.cs.done = Boolean(cells[5]);
+              if (row.cs.hasScore) row.cs.score = (cells[7] === '' || cells[7] === null) ? null : Number(cells[7]);
+            }
+            if (row.reading) {
+              row.reading.done = Boolean(cells[8]);
+              row.reading.score = (cells[10] === '' || cells[10] === null) ? null : Number(cells[10]);
+            }
+            if (row.writing) row.writing.done = Boolean(cells[11]);
+            if (row.listening) {
+              row.listening.done = Boolean(cells[13]);
+              row.listening.score = (cells[15] === '' || cells[15] === null) ? null : Number(cells[15]);
+            }
+          });
+        }
+
+        if (Array.isArray(remote.writingRows)) {
+          remote.writingRows.forEach((cells, idx) => {
+            const w = appData.writingTasks[idx];
+            if (!w || !Array.isArray(cells)) return;
+            if (cells[1]) w.topic = String(cells[1]);
+            w.score = (cells[2] === '' || cells[2] === null) ? null : Number(cells[2]);
+          });
+        }
+
+        renumberWriting();
+        persistData();
+        renderApp();
+        closeSyncModal();
+        setSyncStatus('Synced to Sheet');
+        showToast('Pulled latest updates from your Google Sheet.');
+      } catch (_) {
+        setSyncStatus('Sync Error (Saved Locally)', true);
+        showToast('Could not fetch from Google Sheet. Check Web App permissions (Who has access: Anyone).');
+      }
+    }
+
+    // =========================================================================
+    // 10. BOOTSTRAP & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('syncModal');
+        if (modal && modal.classList.contains('open')) {
+          closeSyncModal();
+          return;
+        }
+        if (uiState.focusMode) {
+          toggleFocusMode(false);
+        }
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      writeWindowNameBackup(appData, getSyncUrl());
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      syncFocusBtn();
+      syncTabsUI();
+      renderApp();
+      hydrateFromIndexedDB();
+    });
+  </script>
+</body>
+</html>
